@@ -29,7 +29,7 @@ sed -e "s|__INSTALLED_SCRIPT__|$INSTALLED_SCRIPT|g" \
     -e "s|__LOG__|$LOG|g" \
     "$SCRIPT_DIR/$PLIST_NAME" > "$LAUNCH_AGENTS/$PLIST_NAME"
 
-launchctl load "$LAUNCH_AGENTS/$PLIST_NAME"
+launchctl bootstrap "gui/$(id -u)" "$LAUNCH_AGENTS/$PLIST_NAME"
 
 echo "Done. Agent loaded."
 echo "Script: $INSTALLED_SCRIPT"
