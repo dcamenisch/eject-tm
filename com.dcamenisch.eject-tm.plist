@@ -7,7 +7,6 @@
     <string>com.dcamenisch.eject-tm</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/bin/bash</string>
         <string>__INSTALLED_SCRIPT__</string>
     </array>
     <key>WatchPaths</key>
