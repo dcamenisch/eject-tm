@@ -13,9 +13,8 @@ if ! diskutil info "$VOLUME" &>/dev/null; then
 fi
 
 # Wait for backup to actually finish (plist can update mid-backup too)
-running=$(tmutil status | tail -n +2 | plutil -convert json -o - -- - | python3 -c "import sys,json; print(json.load(sys.stdin)['Running'])")
-if [[ "$running" != "0" ]]; then
-  log "Backup still running (Running=$running), skipping."
+if tmutil status 2>/dev/null | grep -q 'Running = 1'; then
+  log "Backup still running, skipping."
   exit 0
 fi
 

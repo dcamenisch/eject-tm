@@ -12,7 +12,7 @@ A launchd user agent watches `/Library/Preferences/com.apple.TimeMachine.plist` 
 ./install.sh
 ```
 
-You'll be prompted to enter the exact name of the volume to eject (as it appears under `/Volumes`). The script is installed to `~/Library/Scripts/` and the launchd agent to `~/Library/LaunchAgents/`.
+You'll be shown a numbered list of mounted volumes — just pick the one to eject. The script is installed to `~/Library/Scripts/` and the launchd agent to `~/Library/LaunchAgents/`. Re-running `install.sh` upgrades an existing install in place.
 
 Verify it's running:
 
