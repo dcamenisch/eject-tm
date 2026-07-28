@@ -28,6 +28,23 @@ done
 echo ""
 echo "Installing eject-after-tm for volume: $VOLUME_PATH"
 
+# Spotlight indexing on a backup volume is by far the most common cause of
+# failed ejects: mdwrite holds the volume open and dissents the unmount.
+# Backups aren't searched via Spotlight anyway, so turning it off is safe.
+if mdutil -s "$VOLUME_PATH" 2>/dev/null | grep -q "Indexing enabled"; then
+  echo ""
+  echo "Spotlight indexing is enabled on $VOLUME_PATH."
+  echo "This is the usual reason ejects fail (mdwrite keeps the volume open)."
+  read -r -p "Disable indexing on this volume? (needs sudo) [Y/n] " reply || true
+  if [[ ! $reply =~ ^[Nn]$ ]]; then
+    if sudo mdutil -i off -d "$VOLUME_PATH" && sudo mdutil -X "$VOLUME_PATH"; then
+      echo "Indexing disabled and existing index removed."
+    else
+      echo "Could not disable indexing; ejects may still fail." >&2
+    fi
+  fi
+fi
+
 # Escape a string for safe use as a sed replacement (handles \, &, and |)
 sed_escape() { printf '%s' "$1" | sed -e 's/[\\&|]/\\&/g'; }
 
